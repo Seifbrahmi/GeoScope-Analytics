@@ -1,166 +1,436 @@
+
 # 🌍 GeoScope Analytics
 
-A WebGIS application for environmental analysis at catchment level, combining wildfire, rainfall, and hydrological context into an interactive mapping platform.
+GeoScope Analytics is an interactive WebGIS platform developed for the analysis of wildfire impacts on lake water quality using multi-source Earth Observation data.
+
+The platform integrates wildfire, climate, atmospheric, and water-quality datasets into a unified geospatial environment, allowing users to explore environmental dynamics at both lake and catchment scales through interactive maps, charts, statistics, and downloadable results.
 
 ---
 
-## 🚀 Features
+# 🚀 Features
 
-### 🗺️ Interactive Map
-- Select lakes directly from the map
-- Automatic detection of the corresponding catchment
-- Dynamic visualization and interaction
+## 🗺️ Interactive Lake and Catchment Analysis
 
-### 🔥 Wildfire Analysis
-- Burned area computed per catchment
-- Raster-based visualization (FireCCI data)
-- Real-time burned area overlay on the map
-- Monthly burned area time series
+* Select lakes directly from the interactive map
+* Automatic identification of the corresponding catchment
+* Dynamic lake and catchment visualization
+* Lake-to-catchment spatial linkage
 
-### 🌧️ Climate Analysis
-- Rainfall aggregation (ERA5 data)
-- Monthly rainfall trends per catchment
+## 🔥 Wildfire Monitoring
 
-### 📊 Data Visualization
-- Interactive charts (Chart.js)
-- Time filtering (custom date range)
-- Combined analysis (burned area + rainfall)
+* Burned area analysis using ESA FireCCI products
+* Catchment-scale wildfire statistics
+* Burned area spatial overlays
+* Temporal wildfire trend analysis
 
-### 💧 Hydrological Insights
-- Lake-to-catchment spatial linkage
-- Lake coverage indicator (% of catchment area)
-- Water presence classification:
-  - Water-rich
-  - Limited lake presence
-  - No lake detected
+## 🌧️ Climate Analysis
 
-### 📁 Data Export
-- Export results as CSV
+* Rainfall analysis using ERA5 reanalysis data
+* Temperature analysis using ERA5 temperature products
+* Multi-temporal environmental monitoring
 
----
+## 🌫️ Atmospheric Monitoring
 
-## 🗺️ Technologies
+* Aerosol Optical Depth (AOD) analysis
+* Spatial and temporal visualization of atmospheric conditions
 
-### Backend
-- Python
-- Flask (REST API)
-- GeoPandas
-- Rasterio
-- NumPy / Pandas
+## 💧 Lake Water Quality Analysis
 
-### Frontend
-- JavaScript
-- Leaflet (interactive maps)
-- Chart.js (visualization)
-- HTML / CSS
+Using ESA LakeCCI products:
 
----
+* Chlorophyll-a (CHLA)
+* Lake Surface Water Temperature (LSWT)
+* Turbidity Proxy (TSM)
 
-## 📊 Data Sources
+## 📊 Interactive Dashboard
 
-- FireCCI (Burned Area)
-- ERA5 (Rainfall)
-- Global Catchments (CCI)
-- CCI Lakes dataset
+* KPI Cards
 
----
+  * Mean
+  * Median
+  * Standard Deviation
 
-## ⚙️ System Architecture
+* Interactive Time-Series Charts
 
-### 1. Spatial Aggregation
-- Processes FireCCI rasters
-- Computes burned area per catchment
-- Extracts dominant land cover
+* Detailed Data Tables
 
-### 2. Climate Aggregation
-- Processes ERA5 rasters
-- Computes rainfall per catchment
+* Statistical Summary Tables
 
-### 3. Data Integration
-- Merges datasets into:
-  final_dataset.csv
+## ⏳ Multi-Temporal Analysis
 
-### 4. API Layer
-- Serves:
-  - Time series data
-  - Burned area overlays (raster → PNG)
-  - Lake and catchment geometries
-  - Analysis summaries
+The platform supports:
+
+* Monthly aggregation
+* Weekly aggregation
+* 10-Day (Decadal) aggregation
+
+## 📁 Data Export
+
+* Export analysis results as CSV
 
 ---
 
-## ▶️ How to Run
+# 🛰️ Data Sources
 
-### 🔹 Backend
+The platform integrates multiple Earth Observation datasets:
+
+| Dataset                     | Purpose                  |
+| --------------------------- | ------------------------ |
+| ESA FireCCI                 | Burned Area Monitoring   |
+| ERA5 Climate Reanalysis     | Rainfall and Temperature |
+| Aerosol Optical Depth (AOD) | Atmospheric Conditions   |
+| ESA LakeCCI                 | Water Quality Indicators |
+| Catchment & Lake Boundaries | Spatial Analysis         |
+
+---
+
+# 🛠️ Technologies
+
+## Backend
+
+* Python
+* Flask
+* GeoPandas
+* Rasterio
+* NumPy
+* Pandas
+* Shapely
+* Pillow
+
+## Frontend
+
+* JavaScript
+* Leaflet
+* Chart.js
+* HTML5
+* CSS3
+
+---
+
+# 📂 Repository Structure
+
+```text
+GeoScope-Analytics/
+│
+├── backend/
+│   ├── api.py
+│   └── outputs/
+│       └── final_dataset.csv
+│
+├── frontend/
+│   ├── index.html
+│   ├── script.js
+│   ├── style.css
+│   └── data/
+│       ├── aoi.geojson
+│       ├── catchments_aoi.geojson
+│       └── catchment-id-map.json
+│
+├── data/
+│   ├── AOI.geojson
+│   ├── LakesOI.geojson
+│   ├── firecci/
+│   ├── ERA5_Temperature/
+│   ├── AOD_Exports/
+│   └── lake_cci/
+│
+└── README.md
+```
+
+---
+
+# 📥 Download Runtime Data
+
+Due to GitHub storage limitations, the runtime datasets are not included in this repository.
+
+Download the required runtime data from:
+
+**Google Drive:**
+
+https://drive.google.com/drive/folders/1eMI1XEMK9CmEjISjxoaz9LHOBLjpR1Uf?usp=drive_link
+
+---
+
+# 📂 Data Installation
+
+After downloading the files from Google Drive, place them in the following locations:
+
+## Backend
+
+Place:
+
+```text
+final_dataset.csv
+```
+
+inside:
+
+```text
+backend/outputs/
+```
+
+---
+
+## Frontend
+
+Place:
+
+```text
+aoi.geojson
+catchments_aoi.geojson
+catchment-id-map.json
+```
+
+inside:
+
+```text
+frontend/data/
+```
+
+---
+
+## Data Directory
+
+Place:
+
+```text
+AOI.geojson
+LakesOI.geojson
+```
+
+inside:
+
+```text
+data/
+```
+
+Place the following folders inside:
+
+```text
+data/
+```
+
+```text
+firecci/
+ERA5_Temperature/
+AOD_Exports/
+lake_cci/
+```
+
+---
+
+# ⚙️ Installation
+
+## 1. Clone the Repository
+
+```bash
+git clone https://github.com/Seifbrahmi/GeoScope-Analytics.git
+
+cd GeoScope-Analytics
+```
+
+---
+
+## 2. Create a Virtual Environment
+
+### Windows
+
+```bash
+python -m venv .venv
+
+.venv\Scripts\activate
+```
+
+### Linux / macOS
+
+```bash
+python3 -m venv .venv
+
+source .venv/bin/activate
+```
+
+---
+
+## 3. Install Dependencies
+
+### Option A (Recommended)
+
+```bash
+pip install -r backend/requirements.txt
+```
+
+### Option B (Manual)
+
+```bash
+pip install flask flask-cors geopandas rasterio shapely pillow numpy pandas
+```
+
+---
+
+## 4. Verify Folder Structure
+
+Before running the application, ensure the structure matches:
+
+```text
+backend/outputs/final_dataset.csv
+
+frontend/data/aoi.geojson
+frontend/data/catchments_aoi.geojson
+frontend/data/catchment-id-map.json
+
+data/AOI.geojson
+data/LakesOI.geojson
+
+data/firecci/
+data/ERA5_Temperature/
+data/AOD_Exports/
+data/lake_cci/
+```
+
+---
+
+# ▶️ Running the Application
+
+## Start Backend
 
 ```bash
 cd backend
-pip install -r requirements.txt
-# or manually:
-pip install flask flask-cors geopandas rasterio shapely pillow numpy pandas
 
 python api.py
 ```
 
-
 Backend runs on:
-http://127.0.0.1:5000
 
-### 🔹 Frontend
+```text
+http://127.0.0.1:5000
+```
+
+---
+
+## Start Frontend
+
+Open a second terminal:
+
 ```bash
 cd frontend
+
 python -m http.server 8000
 ```
-Open:
+
+Frontend runs on:
+
+```text
 http://localhost:8000
+```
 
-### 🔗 API Endpoints
-/query
+Open your browser and navigate to:
 
-Retrieve analysis data
+```text
+http://localhost:8000
+```
+
+---
+
+# 🔗 Main API Endpoints
+
+## `/query`
+
+Retrieve analysis results.
 
 Parameters:
 
-catchment_id
-start_date
-end_date
+* catchment_id
+* start_date
+* end_date
+* aggregation
+* variables
 
 Returns:
-Time series (burned area, rainfall, land cover)
-Burned area overlay (PNG)
-Hydrological summary
-/lakes-overview
-All lakes for map display
-/lake-selection
-Get catchment from selected lake
-/lakes
-Lakes within selected catchment
-/land-cover
-Dominant land cover per catchment
 
-### 🧠 Key Logic
-Catchment is determined dynamically from lake selection
-Burned area:
-Computed from rasters
-Visualized via raster overlays
-Rainfall:
-Averaged per catchment
-Data is aligned monthly
+* Time-series data
+* KPI statistics
+* Overlay information
+* Analysis summaries
 
-### 📌 Notes
-Coordinate systems handled automatically (WGS84 ↔ projected CRS)
-Raster clipping is performed per catchment
-Overlays are generated dynamically
-
-### 🎯 Use Case
-
-Analyze environmental dynamics across North America:
-
-Wildfire impact
-Rainfall patterns
-Water resource distribution
 ---
-## 👨‍💻 Authors
 
-- Seif Brahmi — Geoinformatics Engineer  
-- Yousif Osama Yousif Ali — Geoinformatics Engineer
+## `/lakes-overview`
+
+Returns all lakes displayed on the map.
+
+---
+
+## `/lake-selection`
+
+Returns the catchment corresponding to a selected lake.
+
+---
+
+## `/lakes`
+
+Returns lakes within the selected catchment.
+
+---
+
+## `/land-cover`
+
+Returns dominant land cover information for the selected catchment.
+
+---
+
+# 🧠 Processing Logic
+
+### Spatial Analysis
+
+* Lake selection automatically identifies the corresponding catchment.
+* Catchment-scale statistics are computed from integrated environmental datasets.
+
+### Temporal Analysis
+
+Data can be analyzed at:
+
+* Monthly
+* Weekly
+* 10-Day (Decadal)
+
+aggregation levels.
+
+### Spatial Overlays
+
+The platform dynamically generates thematic overlays for:
+
+* Burned Area
+* Temperature
+* AOD
+* Chlorophyll-a
+* LSWT
+* Turbidity Proxy
+
+---
+
+# 🎯 Use Cases
+
+GeoScope Analytics can be used for:
+
+* Wildfire impact assessment
+* Lake water quality monitoring
+* Climate and hydrological analysis
+* Environmental research
+* Geospatial decision support
+* Earth Observation data exploration
+
+---
+
+# 👨‍💻 Authors
+
+**Seif Brahmi**
+Geoinformatics Engineer
+
+**Yousif Osama Yousif Ali**
+Geoinformatics Engineer
+
+---
+
+Developed as part of the project:
+
+**"Development of a Multi-Source Dataset for Assessing Wildfire Impacts on Lake Water Quality"**.
